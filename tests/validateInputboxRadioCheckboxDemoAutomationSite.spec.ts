@@ -10,10 +10,10 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     const phoneNumberInputField = page.locator('input[ng-model="Phone"]');
     const maleRadioButton = page.getByRole('radio', { name: 'Male', exact: true });
     const maleRadioButton1 = page.locator('input[value="Male"]');
-    const femaleRadioButton = page.getByRole('radio', { name: 'FeMale' });
+    const femaleRadioButton = page.locator("input[value='FeMale']");
     const submitButton = page.locator('#submitbtn');
     const checkboxHobbies = page.locator('input#checkbox1');
-    const refreshButton = page.locator('button#Button1')
+    const refreshButton = page.locator("button[value='Refresh']")
     const copyrightText = page.getByTitle('Sakinalium Demo Site');
 
     //Navigate to Web App URL
@@ -24,15 +24,6 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //Validate copyright text
     await expect(copyrightText).toContainText(/Automation Testing/);
 
-    //Enter the First Name
-    await firstNameInputField.fill('Test');
-
-    //Enter the Last name
-    await lastNameInputField.fill('User');
-
-    //Click on Refresh button
-    await refreshButton.click();
-   
     //Enter the First Name
     await firstNameInputField.fill('Test');
 
@@ -68,11 +59,17 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await expect(submitButton).toBeEnabled();
     await expect(submitButton).toBeVisible();
     await submitButton.click();
+
+    //Click on Refresh button
+    await refreshButton.click();
+    
+    await expect(firstNameInputField).toHaveValue('');
+    await expect(lastNameInputField).toHaveValue('');
 });
 
 test('Validate the message displayed for required fields', async ({ page }) => {
     //Locators
-    const submitButton = page.getByRole('button', { name: 'Submit' });
+    const submitButton = page.locator('#submitbtn');
     const firstNameTextbox = page.getByRole('textbox', { name: 'First Name' });
     const lastNameTextbox = page.getByRole('textbox', { name: 'Last Name' });
     const emailIdInputField = page.locator("input[ng-model='EmailAdress']");
