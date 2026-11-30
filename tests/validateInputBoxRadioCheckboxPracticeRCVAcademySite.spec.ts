@@ -67,6 +67,5 @@ test('Validate the social media links, fields- Inputbox, radio button, checkbox'
     await createButton.click();
 
     //Valdiate the success message displayed
-    expect(successMessage.getByText).toBe('Registration successful!');
-    await expect(successMessage).toHaveText('Registration successful');
+    await expect(successMessage).toHaveText('Registration successful!');
 });
