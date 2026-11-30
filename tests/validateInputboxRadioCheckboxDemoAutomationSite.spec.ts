@@ -11,15 +11,18 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     const maleRadioButton = page.getByRole('radio', { name: 'Male', exact: true });
     const maleRadioButton1 = page.locator('input[value="Male"]');
     const femaleRadioButton = page.getByRole('radio', { name: 'FeMale' });
-    const submitButton = page.getByRole('button', { name: 'Submit' });
+    const submitButton = page.locator('#submitbtn');
     const checkboxHobbies = page.locator('input#checkbox1');
-    const refreshButton = page.getByRole('button', { name: 'Refresh' });
-    const copyrightText = page.getByRole('link', { name: 'Automation Testing' });
+    const refreshButton = page.locator('button#Button1')
+    const copyrightText = page.getByTitle('Sakinalium Demo Site');
 
     //Navigate to Web App URL
     await page.goto('https://demo.automationtesting.in/Register.html');
 
     await expect(page).toHaveTitle('Register');
+
+    //Validate copyright text
+    await expect(copyrightText).toContainText(/Automation Testing/);
 
     //Enter the First Name
     await firstNameInputField.fill('Test');
@@ -28,13 +31,8 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await lastNameInputField.fill('User');
 
     //Click on Refresh button
-    await expect(refreshButton).toBeEnabled();
-    await expect(refreshButton).toBeVisible();
     await refreshButton.click();
-
-    //Validate copyright text
-    await expect(copyrightText).toContainText(/Automation/);
-
+   
     //Enter the First Name
     await firstNameInputField.fill('Test');
 

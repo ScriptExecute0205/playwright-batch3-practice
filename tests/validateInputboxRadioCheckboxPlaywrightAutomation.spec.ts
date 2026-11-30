@@ -35,7 +35,7 @@ test('Validate the input field, submit, reset button functionality', async ({ pa
     //Print the values 
     console.log('Entered name:', enteredName);
     console.log('Entered email:', enteredEmail);
-    console.log('ENtered Addres:', enteredAddress);
+    console.log('Entered Addres:', enteredAddress);
 
     //Validate the fetched values
     expect(enteredName).toBe('Script n Execute');
