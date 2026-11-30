@@ -82,12 +82,12 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     await page.goto('https://demo.automationtesting.in/Register.html');
     await submitButton.click();
     //Validate the First name as required field
-    await expect(firstNameTextbox).toHaveClass(/ng-invalid/);
+    await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
 
     await firstNameTextbox.fill('Test');
     await submitButton.click();
     //Validate Last name as required field
-    await expect(lastNameTextbox).toHaveClass(/ng-invalid/);
+    await expect(lastNameTextbox).toHaveClass(/ng-invalid-required/);
 
     await firstNameTextbox.fill('Test');
     await lastNameTextbox.fill('User');
