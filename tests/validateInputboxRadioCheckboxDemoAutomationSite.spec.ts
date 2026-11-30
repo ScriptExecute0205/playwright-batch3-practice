@@ -11,7 +11,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     const maleRadioButton = page.getByRole('radio', { name: 'Male', exact: true });
     const maleRadioButton1 = page.locator('input[value="Male"]');
     const femaleRadioButton = page.locator("input[value='FeMale']");
-    const submitButton = page.locator('#submitbtn');
+    const submitButton = page.locator('button#submitbtn');
     const checkboxHobbies = page.locator('input#checkbox1');
     const refreshButton = page.locator("button[value='Refresh']")
     const copyrightText = page.getByTitle('Sakinalium Demo Site');
@@ -80,6 +80,7 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     const youtubeLink = page.locator("a[href*='youtube']");
 
     await page.goto('https://demo.automationtesting.in/Register.html');
+    await page.waitForLoadState('networkidle')
     await submitButton.click();
     //Validate the First name as required field
     await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
