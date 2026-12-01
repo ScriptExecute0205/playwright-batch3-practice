@@ -80,6 +80,7 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     const youtubeLink = page.locator("a[href*='youtube']");
 
     await page.goto('https://demo.automationtesting.in/Register.html');
+    await submitButton.waitFor({state :'visible'});
     await submitButton.click();
     //Validate the First name as required field
     await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
