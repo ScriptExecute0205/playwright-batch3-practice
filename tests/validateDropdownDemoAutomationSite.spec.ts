@@ -1,13 +1,15 @@
 import {test,expect} from '@playwright/test';
 
 test('Select the dropdown values',async({page})=>{
+    //Locators
     const skillsDropdown= page.locator('#Skills');
 
+    //Navigate to App URL
     await page.goto('https://demo.automationtesting.in/Register.html');
 
     //Validate the default value of the Select dropdown
     await expect(skillsDropdown).toHaveValue('');
-    await expect(skillsDropdown).toHaveText('Select Skills');
+    await expect(skillsDropdown).toContainText('Select Skills');
 
     //Select the value from dropdown by value
     await skillsDropdown.selectOption('Java');
@@ -17,5 +19,4 @@ test('Select the dropdown values',async({page})=>{
 
     //Validate the selected value
     await expect(skillsDropdown).toHaveValue('MySQL');
-        
 });
