@@ -60,6 +60,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //click on Submit button
     await expect(submitButton).toBeEnabled();
     await expect(submitButton).toBeVisible();
+    await submitButton.waitFor({state: 'visible'});
     await submitButton.click();
 
     //Click on Refresh button
