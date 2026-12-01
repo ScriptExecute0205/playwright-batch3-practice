@@ -3,7 +3,9 @@ import { test, expect } from '@playwright/test';
 test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site', async ({ page }) => {
     //Locators 
     const firstNameInputField = page.getByPlaceholder('First Name');
+    const firstNameInputField1= page.locator('input[ng-model="FirstName"]');
     const lastNameInputField = page.getByPlaceholder('Last Name');
+    const lastNameInputField1= page.locator('input[ng-model="LastName"]');
     //Using Attribute selector
     const addressInputField = page.locator('textarea[ng-model="Adress"]');
     const emailAddressInputField = page.locator("input[ng-model='EmailAdress']");
@@ -25,10 +27,10 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await expect(copyrightText).toContainText(/Automation Testing/);
 
     //Enter the First Name
-    await firstNameInputField.fill('Test');
+    await firstNameInputField1.fill('Test');
 
     //Enter the Last name
-    await lastNameInputField.fill('User');
+    await lastNameInputField1.fill('User');
 
     //Enter the Address
     await addressInputField.fill('Delhi');
@@ -63,8 +65,8 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //Click on Refresh button
     await refreshButton.click();
     
-    await expect(firstNameInputField).toHaveValue('');
-    await expect(lastNameInputField).toHaveValue('');
+    await expect(firstNameInputField1).toHaveValue('');
+    await expect(lastNameInputField1).toHaveValue('');
 });
 
 test('Validate the message displayed for required fields', async ({ page }) => {
