@@ -72,7 +72,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
 
 test('Validate the message displayed for required fields', async ({ page }) => {
     //Locators
-    const submitButton = page.locator('button#submitbtn');
+    const submitButton = page.locator('button[value="sign up"]');
     const firstNameTextbox = page.getByRole('textbox', { name: 'First Name' });
     const lastNameTextbox = page.getByRole('textbox', { name: 'Last Name' });
     const emailIdInputField = page.locator("input[ng-model='EmailAdress']");
