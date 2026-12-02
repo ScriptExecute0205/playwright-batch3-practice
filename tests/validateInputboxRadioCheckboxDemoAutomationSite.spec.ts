@@ -93,7 +93,7 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
 
     await firstNameTextbox.fill('Test');
-    await submitButton.click();
+    await submitButton.click({ force: true });
     //Validate Last name as required field
     await expect(lastNameTextbox).toHaveClass(/ng-invalid-required/);
 
