@@ -26,6 +26,8 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //Validate copyright text
     await expect(copyrightText).toContainText(/Automation Testing/);
 
+    await page.reload();
+
     //Enter the First Name
     await firstNameInputField1.fill('Test');
 
@@ -93,7 +95,9 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     //Validate Last name as required field
     await expect(lastNameTextbox).toHaveClass(/ng-invalid-required/);
 
+    await firstNameTextbox.clear();
     await firstNameTextbox.fill('Test');
+    await lastNameTextbox.clear();
     await lastNameTextbox.fill('User');
     await submitButton.click();
     //Validate the Address as required field

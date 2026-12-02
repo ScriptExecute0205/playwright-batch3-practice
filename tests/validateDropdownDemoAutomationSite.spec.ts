@@ -1,8 +1,8 @@
-import {test,expect} from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
-test('Select the dropdown values',async({page})=>{
+test('Select the dropdown values', async ({ page }) => {
     //Locators
-    const skillsDropdown= page.locator('#Skills');
+    const skillsDropdown = page.locator('#Skills');
 
     //Navigate to App URL
     await page.goto('https://demo.automationtesting.in/Register.html');
@@ -13,10 +13,12 @@ test('Select the dropdown values',async({page})=>{
 
     //Select the value from dropdown by value
     await skillsDropdown.selectOption('Java');
+    //Validate the selected value
+    await expect(skillsDropdown).toHaveValue('Java');
 
     //Select the value from dropdown by label
-    await skillsDropdown.selectOption({label : 'MySQL'});
-
+    await skillsDropdown.selectOption({ label: 'MySQL' });
     //Validate the selected value
     await expect(skillsDropdown).toHaveValue('MySQL');
+    await expect(skillsDropdown).toHaveText('MySQL');
 });
