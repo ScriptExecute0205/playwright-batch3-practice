@@ -22,10 +22,40 @@ test('Select the dropdown values', async ({ page }) => {
     await expect(skillsDropdown).toHaveValue('MySQL');
 
     //ToHaveText()- to make it working need to use chaining locator
-    const selectedOption= skillsDropdown.locator('option:checked');
+    const selectedOption = skillsDropdown.locator('option:checked');
     await expect(selectedOption).toHaveText('MySQL');
 
     //chaining locator
     const dropdownValuesCount = await skillsDropdown.locator('option').count();
     console.log('Dropdown values count is: ', dropdownValuesCount);
 });
+
+test('Validate the Date of Birth dropdown', async ({ page }) => {
+    const yearDropdown= page.getByPlaceholder('Year');
+    const monthDropdown= page.getByPlaceholder('Month');
+    const dayDropdown= page.getByPlaceholder('Day');
+
+    await page.goto('https://demo.automationtesting.in/Register.html');
+
+    //Select the year from dropdown 
+    await yearDropdown.selectOption('2000');
+    await expect(yearDropdown).toHaveValue('2000');
+
+    await yearDropdown.selectOption({label: '2002'});
+    //toHaveText()- compares against all the dropdown values -to validate against sepcific values use locator chaining
+    await expect(yearDropdown.locator('option:checked')).toHaveText('2002');
+
+    //Select the Month from dropdown
+    await monthDropdown.selectOption("January");
+    await expect(monthDropdown).toHaveValue('January');
+
+    await monthDropdown.selectOption({label: "March"});
+    await expect(monthDropdown.locator('option:checked')).toHaveText('March');
+
+    //Select the Day from dropdown
+    await dayDropdown.selectOption('10');
+    await expect(dayDropdown).toHaveValue('10');
+
+    await dayDropdown.selectOption("22");
+    await expect(dayDropdown.locator('option:checked')).toHaveText('22');
+})
