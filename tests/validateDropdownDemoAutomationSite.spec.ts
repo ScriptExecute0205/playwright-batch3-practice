@@ -31,9 +31,9 @@ test('Select the dropdown values', async ({ page }) => {
 });
 
 test('Validate the Date of Birth dropdown', async ({ page }) => {
-    const yearDropdown= page.getByPlaceholder('Year');
-    const monthDropdown= page.getByPlaceholder('Month');
-    const dayDropdown= page.getByPlaceholder('Day');
+    const yearDropdown = page.getByPlaceholder('Year');
+    const monthDropdown = page.getByPlaceholder('Month');
+    const dayDropdown = page.getByPlaceholder('Day');
 
     await page.goto('https://demo.automationtesting.in/Register.html');
 
@@ -41,7 +41,7 @@ test('Validate the Date of Birth dropdown', async ({ page }) => {
     await yearDropdown.selectOption('2000');
     await expect(yearDropdown).toHaveValue('2000');
 
-    await yearDropdown.selectOption({label: '2002'});
+    await yearDropdown.selectOption({ label: '2002' });
     //toHaveText()- compares against all the dropdown values -to validate against sepcific values use locator chaining
     await expect(yearDropdown.locator('option:checked')).toHaveText('2002');
 
@@ -49,7 +49,7 @@ test('Validate the Date of Birth dropdown', async ({ page }) => {
     await monthDropdown.selectOption("January");
     await expect(monthDropdown).toHaveValue('January');
 
-    await monthDropdown.selectOption({label: "March"});
+    await monthDropdown.selectOption({ label: "March" });
     await expect(monthDropdown.locator('option:checked')).toHaveText('March');
 
     //Select the Day from dropdown
@@ -58,4 +58,4 @@ test('Validate the Date of Birth dropdown', async ({ page }) => {
 
     await dayDropdown.selectOption("22");
     await expect(dayDropdown.locator('option:checked')).toHaveText('22');
-})
+});
