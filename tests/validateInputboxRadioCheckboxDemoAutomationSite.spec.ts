@@ -26,8 +26,6 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //Validate copyright text
     await expect(copyrightText).toContainText(/Automation Testing/);
 
-    await page.reload();
-
     //Enter the First Name
     await firstNameInputField1.clear();
     await firstNameInputField1.fill('Test');
