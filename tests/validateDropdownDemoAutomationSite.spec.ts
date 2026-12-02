@@ -21,4 +21,8 @@ test('Select the dropdown values', async ({ page }) => {
     //Validate the selected value
     await expect(skillsDropdown).toHaveValue('MySQL');
     await expect(skillsDropdown).toContainText('MySQL');
+
+    //chaining locator
+    const dropdownValuesCount = await skillsDropdown.locator('option').count();
+    console.log('Dropdown values count is: ', dropdownValuesCount);
 });
