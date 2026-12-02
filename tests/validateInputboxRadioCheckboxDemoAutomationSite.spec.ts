@@ -103,7 +103,7 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     await lastNameTextbox.clear();
     await lastNameTextbox.fill('User');
 
-    await submitButton.click();
+    await submitButton.click({force:true});
 
     //Validate the Address as required field
     await expect(emailIdInputField).toHaveClass(/ng-invalid-required/);
