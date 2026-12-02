@@ -29,12 +29,15 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await page.reload();
 
     //Enter the First Name
+    await firstNameInputField1.clear();
     await firstNameInputField1.fill('Test');
 
     //Enter the Last name
+    await lastNameInputField1.clear();
     await lastNameInputField1.fill('User');
 
     //Enter the Address
+    await addressInputField.clear()
     await addressInputField.fill('Delhi');
 
     //Enter the Email ID

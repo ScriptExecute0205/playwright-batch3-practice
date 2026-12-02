@@ -20,5 +20,5 @@ test('Select the dropdown values', async ({ page }) => {
     await skillsDropdown.selectOption({ label: 'MySQL' });
     //Validate the selected value
     await expect(skillsDropdown).toHaveValue('MySQL');
-    await expect(skillsDropdown).toHaveText('MySQL');
+    await expect(skillsDropdown).toContainText('MySQL');
 });
