@@ -26,7 +26,7 @@ test("Verify the title - Regular Expression", async({page})=>
 })
 test("Verify the title - Regular Expression - case sensitive", async({page})=>
 {
-   await page.goto("https://www.saucedemo.com/");
+   await page.goto("https://wwcdw.saucedemo.com/");
    await expect(page).toHaveTitle(/sWaG/i);
 })
 
