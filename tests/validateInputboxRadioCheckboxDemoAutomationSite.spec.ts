@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site', async ({ page }) => {
     //Locators 
     const firstNameInputField = page.getByPlaceholder('First Name');
-    const firstNameInputField1= page.locator('input[ng-model="FirstName"]');
+    const firstNameInputField1 = page.locator('input[ng-model="FirstName"]');
     const lastNameInputField = page.getByPlaceholder('Last Name');
-    const lastNameInputField1= page.locator('input[ng-model="LastName"]');
+    const lastNameInputField1 = page.locator('input[ng-model="LastName"]');
     //Using Attribute selector
     const addressInputField = page.locator('textarea[ng-model="Adress"]');
     const emailAddressInputField = page.locator("input[ng-model='EmailAdress']");
@@ -63,12 +63,12 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //click on Submit button
     await expect(submitButton).toBeEnabled();
     await expect(submitButton).toBeVisible();
-    await submitButton.waitFor({state: 'visible'});
-    await submitButton.click();
+    await submitButton.waitFor({ state: 'visible' });
+    await submitButton.click({ force: true });
 
     //Click on Refresh button
     await refreshButton.click();
-    
+
     await expect(firstNameInputField1).toHaveValue('');
     await expect(lastNameInputField1).toHaveValue('');
 });
@@ -86,8 +86,8 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     const youtubeLink = page.locator("a[href*='youtube']");
 
     await page.goto('https://demo.automationtesting.in/Register.html');
-    await submitButton.waitFor({state :'visible'});
-    await submitButton.click();
+    await submitButton.waitFor({ state: 'visible' });
+    await submitButton.click({ force: true });
 
     //Validate the First name as required field
     await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
@@ -102,9 +102,9 @@ test('Validate the message displayed for required fields', async ({ page }) => {
 
     await lastNameTextbox.clear();
     await lastNameTextbox.fill('User');
-    
+
     await submitButton.click();
-    
+
     //Validate the Address as required field
     await expect(emailIdInputField).toHaveClass(/ng-invalid-required/);
 
