@@ -67,7 +67,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await submitButton.click({ force: true });
 
     //Click on Refresh button
-    await refreshButton.click();
+    await refreshButton.click({force:true});
 
     await expect(firstNameInputField1).toHaveValue('');
     await expect(lastNameInputField1).toHaveValue('');
