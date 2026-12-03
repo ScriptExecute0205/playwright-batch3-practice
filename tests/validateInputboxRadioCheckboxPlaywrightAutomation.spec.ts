@@ -68,7 +68,9 @@ test('Verify the validation message when required fields are blank', async ({ pa
     await page.goto('https://www.playwrightautomation.com/practice.html');
 
     //Validate the name field error when kept it blank
+    await emailInputField.clear();
     await emailInputField.fill('test@abc.com');
+    await addressInputField.clear();
     await addressInputField.fill('Pune MH');
     await submitButton.click()
     await expect(nameFieldError).toHaveText('Name is required.');
