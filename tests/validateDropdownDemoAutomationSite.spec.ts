@@ -59,3 +59,11 @@ test('Validate the Date of Birth dropdown', async ({ page }) => {
     await dayDropdown.selectOption("22");
     await expect(dayDropdown.locator('option:checked')).toHaveText('22');
 });
+
+test('Multiselect dropdown', async ({ page }) => {
+    await page.goto('https://demo.automationtesting.in/Register.html');
+
+    const languageDropdown= page.locator('#msdd');
+    const dropdownOPtions= page.locator('.ui-autocomplete.ui-front');
+    const selectedOptions =  page.locator('')
+})
