@@ -15,7 +15,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     const femaleRadioButton = page.locator("input[value='FeMale']");
     const submitButton = page.locator('#submitbtn');
     const checkboxHobbies = page.locator('input#checkbox1');
-    const refreshButton = page.locator("button[value='Refresh']")
+    const refreshButton = page.getByRole('button', {name:'Refresh'});
     const copyrightText = page.getByTitle('Sakinalium Demo Site');
 
     //Navigate to Web App URL
@@ -67,8 +67,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await submitButton.click({ force: true });
 
     //Click on Refresh button
-    await refreshButton.waitFor({state:'visible'});
-    await refreshButton.click({force:true});
+    await refreshButton.click();
 
     await expect(firstNameInputField1).toHaveValue('');
     await expect(lastNameInputField1).toHaveValue('');
