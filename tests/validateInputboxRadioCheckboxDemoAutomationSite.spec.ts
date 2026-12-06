@@ -13,9 +13,9 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     const maleRadioButton = page.getByRole('radio', { name: 'Male', exact: true });
     const maleRadioButton1 = page.locator('input[value="Male"]');
     const femaleRadioButton = page.locator("input[value='FeMale']");
-    const submitButton = page.getByRole('button', {name:'Submit'});
+    const submitButton = page.getByRole('button', { name: 'Submit' });
     const checkboxHobbies = page.locator('input#checkbox1');
-    const refreshButton = page.getByRole('button', {name:'Refresh'});
+    const refreshButton = page.getByRole('button', { name: 'Refresh' });
     const copyrightText = page.getByTitle('Sakinalium Demo Site');
 
     //Navigate to Web App URL
@@ -74,7 +74,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
 
 test('Validate the message displayed for required fields', async ({ page }) => {
     //Locators
-    const submitButton = page.getByRole('button',{name:'Submit'});
+    const submitButton = page.getByRole('button', { name: 'Submit' });
     const firstNameTextbox = page.getByRole('textbox', { name: 'First Name' });
     const lastNameTextbox = page.getByRole('textbox', { name: 'Last Name' });
     const emailIdInputField = page.locator("input[ng-model='EmailAdress']");
