@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-test('', async ({ page }) => {
+test('Student registration form', async ({ page }) => {
     const formName= page.getByText('Student Registration Form');
     const firstNameInputField= page.getByPlaceholder('First Name');
     const emailInputField= page.getByPlaceholder('name@example.com');
