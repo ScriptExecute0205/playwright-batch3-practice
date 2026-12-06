@@ -40,7 +40,8 @@ test('Select the job title from dropdown', async ({ page }) => {
         'Database Administrator',
         'Network Administrator',
         'Product Manager'
-    ]
+    ];
+    const dropdownCombobox = jobTitleDropdown.getByRole('combobox');
 
     await page.goto('https://www.playwrightautomation.com/practice.html');
     await expect(jobTitleDropdown).toBeVisible();
@@ -53,7 +54,7 @@ test('Select the job title from dropdown', async ({ page }) => {
 
     const optionsCount = await options.count();
     const actualJobTitles = await options.allTextContents();
-    
+
     //Get the count for Options from option list
     console.log(await options.count());
     console.log(optionsCount);
@@ -64,11 +65,67 @@ test('Select the job title from dropdown', async ({ page }) => {
     //Compare arrays
     console.log(actualJobTitles);
     expect(actualJobTitles).toEqual(expectedJobTitles);
+
+    //Select the QA Lead role from dropdown
+    const qaLeadRole = jobTitleDropdown.getByRole('option', { name: 'QA Lead' });
+    await qaLeadRole.click();
+
+    //Validate the selected value
+    await expect(dropdownCombobox).toHaveText('QA Lead');
 });
 
-test('Multiselect Dropdown', async ({ page }) => {
+test('Select value from Sorted Animal Dropdown', async ({ page }) => {
+    //Locators
+    const sortedAnimalDropdown = page.getByTestId('dropdown-sorted');
+    const expectedSortedAnimalList = [
+        'Cat',
+        'Cheetah',
+        'Deer',
+        'Dog',
+        'Elephant',
+        'Fox',
+        'Giraffe',
+        'Lion',
+        'Rabbit',
+        'Zebra'
+    ];
 
     await page.goto('https://www.playwrightautomation.com/practice.html');
 
+    //Select value from dropdown
+    await sortedAnimalDropdown.selectOption('Elephant');
+    await sortedAnimalDropdown.selectOption({ label: 'Rabbit' });
 
+    //Validate the selected value
+    await expect(sortedAnimalDropdown).toHaveValue('rabbit');
+
+    const options = sortedAnimalDropdown.locator('option');
+
+    console.log(await sortedAnimalDropdown.locator('option').allTextContents());
+    await expect(sortedAnimalDropdown.locator('option')).toHaveText(expectedSortedAnimalList);
+
+    //Compare arrays Actual vs Expected
+    expect(await options.allTextContents()).toEqual(expectedSortedAnimalList);
+});
+
+test('Multiselect Dropdown', async ({ page }) => {
+    //Locators
+    const multiSelectDropdown = page.getByTestId('multiselect-colors');
+
+    await page.goto('https://www.playwrightautomation.com/practice.html');
+
+    await multiSelectDropdown.scrollIntoViewIfNeeded();
+    await multiSelectDropdown.highlight();
+
+    //check by default values are not selected
+    await expect(multiSelectDropdown).toHaveValues([]);
+
+    const selectedBrands = ['nike', 'adidas', 'puma', 'levis'];
+    await multiSelectDropdown.selectOption(selectedBrands);
+    await expect(multiSelectDropdown).toHaveValues(['nike', 'adidas', 'puma', 'levis']);
+
+    //Select the new values 
+    const newBrands = ['hm', 'uniqlo'];
+    await multiSelectDropdown.selectOption(newBrands);
+    await expect(multiSelectDropdown).toHaveValues(['hm', 'uniqlo']);
 });
