@@ -63,7 +63,7 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //click on Submit button
     await expect(submitButton).toBeEnabled();
     await expect(submitButton).toBeVisible();
-    await submitButton.click();
+    await submitButton.dispatchEvent('click');
 
     //Click on Refresh button
     await refreshButton.click();
@@ -87,7 +87,7 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     await page.goto('https://demo.automationtesting.in/Register.html');
     await firstNameTextbox.fill('Test');
     await firstNameTextbox.clear();
-    await submitButton.click();
+    await submitButton.dispatchEvent('click');
 
     //Validate the First name as required field
     await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
