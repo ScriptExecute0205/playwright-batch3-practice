@@ -108,6 +108,46 @@ test('Select value from Sorted Animal Dropdown', async ({ page }) => {
     expect(await options.allTextContents()).toEqual(expectedSortedAnimalList);
 });
 
+test('Dynamic dependent dropdown', async ({ page }) => {
+    //Locators
+    const countryDropdown = page.getByTestId('dep-dropdown-country');
+    const selectedValueText= page.getByTestId('dep-selected-display');
+    const stateDropdown= page.getByTestId('dep-dropdown-state');
+    const cityDropdown= page.getByTestId('dep-dropdown-city');
+
+    await page.goto('https://www.playwrightautomation.com/practice.html');
+
+    //Validate by default no value selected
+    await expect(countryDropdown).toHaveValue('');
+
+    //Validate by default State, City dropdown are disabled if Country not selected
+    await expect(stateDropdown).toBeDisabled();
+    await expect(cityDropdown).toBeDisabled();
+
+    //Select country value from dropdown
+    await countryDropdown.selectOption('usa');
+    await countryDropdown.selectOption({ label: 'UK' });
+
+    //Validate the selected dropdown value
+    await expect(countryDropdown).toHaveValue('uk');
+
+    //Validate the selected value text
+    await expect(selectedValueText).toHaveText('UK');
+
+    //Select the State from dropdown
+    await expect(stateDropdown).toHaveValue('');
+    await stateDropdown.selectOption('scotland');
+    await expect(stateDropdown).toHaveValue('scotland');
+    await expect(selectedValueText).toHaveText('UK → Scotland');
+    
+    //Select City value from dropdown
+    await expect(cityDropdown).toBeDisabled();
+    await expect(cityDropdown).toHaveValue('');
+    await cityDropdown.selectOption({label:'Glasgow'});
+    await expect(cityDropdown).toHaveValue('glasgow');
+    await expect(selectedValueText).toHaveText('UK → Scotland → Glasgow');
+});
+
 test('Multiselect Dropdown', async ({ page }) => {
     //Locators
     const multiSelectDropdown = page.getByTestId('multiselect-colors');
