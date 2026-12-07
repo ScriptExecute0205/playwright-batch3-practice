@@ -39,5 +39,6 @@ test('Validate the Country Dropdown', async ({ page }) => {
     await countryDropdown.selectOption({ label: 'France' });
 
     //Validate the selected value
-    await expect(countryDropdown).toHaveValue('France');
+    await expect(countryDropdown).toHaveValue('FR');
+    await expect(countryDropdown.locator('option:checked')).toHaveText('France');
 });
