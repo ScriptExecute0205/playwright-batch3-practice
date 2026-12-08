@@ -91,7 +91,7 @@ test("validate Username,password title - orangeHRM page", async({page}) =>
     await expect(userName).toBeVisible();
 
     //validating with get text
-    const userNametext= await UserName.textContent();
+    const userNametext= await userName.textContent();
     await expect(userNametext).toBe("Username : Admin");
     
 });
