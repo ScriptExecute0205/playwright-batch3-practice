@@ -64,10 +64,8 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await expect(submitButton).toBeEnabled();
     await expect(submitButton).toBeVisible();
     await submitButton.dispatchEvent('click');
-    await submitButton.dispatchEvent('click');
 
     //Click on Refresh button
-    await refreshButton.dispatchEvent('click');
     await refreshButton.dispatchEvent('click');
 
     await expect(firstNameInputField1).toHaveValue('');
@@ -99,7 +97,6 @@ test('Validate the message displayed for required fields', async ({ page }) => {
 
     await firstNameTextbox.fill('Test');
     await submitButton.dispatchEvent('click');
-    await submitButton.dispatchEvent('click');
     //Validate Last name as required field
     await expect(lastNameTextbox).toHaveClass(/ng-invalid-required/);
 
@@ -109,7 +106,6 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     await lastNameTextbox.clear();
     await lastNameTextbox.fill('User');
 
-    await submitButton.dispatchEvent('click');
     await submitButton.dispatchEvent('click');
 
     //Validate the Address as required field
