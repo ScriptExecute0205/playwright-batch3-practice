@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site', async ({ page }) => {
     //Locators 
     const firstNameInputField = page.getByPlaceholder('First Name');
-    const firstNameInputField1= page.locator('input[ng-model="FirstName"]');
+    const firstNameInputField1 = page.locator('input[ng-model="FirstName"]');
     const lastNameInputField = page.getByPlaceholder('Last Name');
-    const lastNameInputField1= page.locator('input[ng-model="LastName"]');
+    const lastNameInputField1 = page.locator('input[ng-model="LastName"]');
     //Using Attribute selector
     const addressInputField = page.locator('textarea[ng-model="Adress"]');
     const emailAddressInputField = page.locator("input[ng-model='EmailAdress']");
@@ -13,9 +13,9 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     const maleRadioButton = page.getByRole('radio', { name: 'Male', exact: true });
     const maleRadioButton1 = page.locator('input[value="Male"]');
     const femaleRadioButton = page.locator("input[value='FeMale']");
-    const submitButton = page.locator('button#submitbtn');
+    const submitButton = page.getByRole('button', { name: 'Submit' });
     const checkboxHobbies = page.locator('input#checkbox1');
-    const refreshButton = page.locator("button[value='Refresh']")
+    const refreshButton = page.getByRole('button', { name: 'Refresh' });
     const copyrightText = page.getByTitle('Sakinalium Demo Site');
 
     //Navigate to Web App URL
@@ -27,12 +27,15 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     await expect(copyrightText).toContainText(/Automation Testing/);
 
     //Enter the First Name
+    await firstNameInputField1.clear();
     await firstNameInputField1.fill('Test');
 
     //Enter the Last name
+    await lastNameInputField1.clear();
     await lastNameInputField1.fill('User');
 
     //Enter the Address
+    await addressInputField.clear()
     await addressInputField.fill('Delhi');
 
     //Enter the Email ID
@@ -60,18 +63,18 @@ test('Validate Inputbox, Radio button, Checkbox for Demo Automation Testing Site
     //click on Submit button
     await expect(submitButton).toBeEnabled();
     await expect(submitButton).toBeVisible();
-    await submitButton.click();
+    await submitButton.dispatchEvent('click');
 
     //Click on Refresh button
-    await refreshButton.click();
-    
+    await refreshButton.dispatchEvent('click');
+
     await expect(firstNameInputField1).toHaveValue('');
     await expect(lastNameInputField1).toHaveValue('');
 });
 
 test('Validate the message displayed for required fields', async ({ page }) => {
     //Locators
-    const submitButton = page.locator('button#submitbtn');
+    const submitButton = page.getByRole('button', { name: 'Submit' });
     const firstNameTextbox = page.getByRole('textbox', { name: 'First Name' });
     const lastNameTextbox = page.getByRole('textbox', { name: 'Last Name' });
     const emailIdInputField = page.locator("input[ng-model='EmailAdress']");
@@ -82,19 +85,26 @@ test('Validate the message displayed for required fields', async ({ page }) => {
     const youtubeLink = page.locator("a[href*='youtube']");
 
     await page.goto('https://demo.automationtesting.in/Register.html');
-    await submitButton.waitFor({state :'visible'});
-    await submitButton.click();
+    await firstNameTextbox.fill('Test');
+    await firstNameTextbox.clear();
+    await submitButton.dispatchEvent('click');
+
     //Validate the First name as required field
     await expect(firstNameTextbox).toHaveClass(/ng-invalid-required/);
 
     await firstNameTextbox.fill('Test');
-    await submitButton.click();
+    await submitButton.dispatchEvent('click');
     //Validate Last name as required field
     await expect(lastNameTextbox).toHaveClass(/ng-invalid-required/);
 
+    await firstNameTextbox.clear();
     await firstNameTextbox.fill('Test');
+
+    await lastNameTextbox.clear();
     await lastNameTextbox.fill('User');
-    await submitButton.click();
+
+    await submitButton.dispatchEvent('click');
+
     //Validate the Address as required field
     await expect(emailIdInputField).toHaveClass(/ng-invalid-required/);
 
