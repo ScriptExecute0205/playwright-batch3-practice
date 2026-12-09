@@ -4,6 +4,7 @@ test('Searchable Dropdown Practice', async ({ page }) => {
     const citySelectionInput = page.getByPlaceholder('Type to search cities...');
     //const citySelectionInput = page.getByLabel('City Selection');
     //const cityOptions= page.locator('#cities-datalist option');
+    //const citySelectionInput = page.getByRole('textbox',{name:'Search and select a city'});
 
     //Using chaining locator
     const cityList = page.locator('#cities-datalist');
@@ -36,7 +37,8 @@ test('Searchable Dropdown Practice', async ({ page }) => {
 
     await citySelectionInput.fill(parisValue ?? '');
 
-    expect(citySelectionInput).toHaveValue('paris');
+    await expect(citySelectionInput).toHaveValue('Paris');
 
     await citySelectionInput.clear();
 });
+
